@@ -5,6 +5,6 @@ if ((y < 10 || x * (x + 1) % 2 == 0)
     break;
 ```
 
-There are also bogus do-nothing instructions inserted before the conditional. x and y are both globals. More information on the pass can be found here (original source comment).
+There are also bogus do-nothing instructions inserted before the conditional. x and y are both globals. More information on the pass can be found [here](https://github.com/obfuscator-llvm/obfuscator/blob/llvm-4.0/lib/Transforms/Obfuscation/BogusControlFlow.cpp#L10) (original source comment).
 
 The identifying features here are the load to globals y and x (though this may change in the future as the LLVM-obfuscator guys have acknowledged this). Because this is an opaque predicate, it always evaluates to true, regardless of the values of the globals. For this case, you can simply always take the branch using binja. This will be automated later.
